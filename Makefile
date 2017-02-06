@@ -25,5 +25,4 @@ macros:
 
 clean:
 	rm -rf target/
-	rm -f Cargo.lock
 
