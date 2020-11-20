@@ -1,7 +1,4 @@
 # Turtl core-rs
-<a href="https://circleci.com/gh/turtl/core-rs"><img src="https://circleci.com/gh/turtl/core-rs.svg?style=shield&circle-token=:circle-token"></a> (the failing New York Test)
-
-_Opening an issue? See the [Turtl project tracker](https://github.com/turtl/project-tracker/issues)_
 
 This is the Rust core for Turtl. It houses the logic for Turtl's main client
 operations and is meant to be embedded as a shared/static library that is
@@ -65,7 +62,7 @@ NOTE 2: If your system has libsodium version different than 1.0.16 and your buil
 
 ```bash
 cargo build
-wget https://download.libsodium.org/libsodium/releases/libsodium-1.0.16.tar.gz
+wget https://download.libsodium.org/libsodium/releases/old/libsodium-1.0.16.tar.gz
 tar xzf libsodium-1.0.16.tar.gz
 cd libsodium-1.0.16
 ./configure
@@ -75,24 +72,10 @@ cargo build
 ```
 After every `cargo clean` or `make clean` you should do the last command
 
-## Using
-
-This section is a work in progress. To use the Turtl core embedded library,
-you'll have to know two things:
-
-- How to interface: [see turtl_core.h](https://github.com/turtl/core-rs/blob/master/include/turtl_core.h)
-- How to use: [see dispatch.rs](https://github.com/turtl/core-rs/blob/master/src/dispatch.rs)
-for a list of commands you can send the core, and also check the [integration tests](https://github.com/turtl/core-rs/tree/master/integration-tests/tests)
-for example usage. The integration tests strive for complete coverage of all the
-publicly-exported capabilities of the core library, so they should help somewhat
-with documentation (I know it's not a substitute, but I'd rather release the
-project then toil away on docs than the other way around).
-
 ## Notes
 
 This is a haphazard collection of random notes with no real organization. Sorry.
 
-- If you want to build the core for linux or android, see [buildo](https://github.com/turtl/buildo).
 - When building turtl core for iOS, you *need* to use a libsodium.a that was
 compiled *without* `--enable-minimal`!! This is worth noting because `libsodium/src/dist-build/ios.sh`
 uses `--enable-minimal` when building...remove these directives before building
@@ -100,6 +83,6 @@ libsodium!
 
 ## Projects using the core
 
-- https://github.com/toschoch/python-turtlpy  
+- https://github.com/chrisgeyer1215/python-turtlpy
 A Python client for Turtl!
 
